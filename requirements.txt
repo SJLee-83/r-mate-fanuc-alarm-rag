@@ -1,0 +1,19 @@
+# R-Mate 파싱 파이프라인 (src/parsing) 의존성
+pdfplumber>=0.11
+python-dotenv>=1.0
+
+# 임베딩/LLM (Gemini 신 SDK — 호출·차원 검증 완료). 폐기된 google-generativeai는 미사용.
+google-genai>=1.0
+
+# 벡터 DB (로컬 파일 기반). src/index/chroma_store.py에서 사용.
+chromadb>=1.0
+
+# 그래프 오케스트레이션 (src/graph — 조건부 라우팅 상태 머신). langchain-core는 전이 의존.
+# LLM은 google-genai 직호출 유지(LangChain LLM 래퍼 미도입).
+langgraph>=0.2
+
+# 데모 UI (app.py — agent.pipeline.ask() 호출하는 Streamlit 프런트엔드)
+streamlit>=1.40
+
+# 테스트
+pytest>=8.0
